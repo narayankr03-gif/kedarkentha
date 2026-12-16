@@ -54,17 +54,42 @@ tr:last-child td{border-bottom:0}
 button{font:inherit;background:none;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
 .tag{font-size:.7rem;color:var(--warn);border:1px solid var(--warn);border-radius:8px;padding:0 6px;margin-left:6px}
 footer{text-align:center;color:var(--muted);padding:24px 16px 40px;border-top:1px solid var(--line);font-size:.9rem}
+
+header{position:relative;overflow:hidden;padding-bottom:110px}
+header>*{position:relative;z-index:1}
+header>.wave-svg{position:absolute;z-index:0;left:0;bottom:-1px;width:100%;height:90px;display:block}
+.wf{fill:var(--bg)}
+.waves>use{animation:drift 14s cubic-bezier(.55,.5,.45,.5) infinite}
+.waves>use:nth-child(1){animation-delay:-2s;animation-duration:7s}
+.waves>use:nth-child(2){animation-delay:-3s;animation-duration:10s}
+.waves>use:nth-child(3){animation-delay:-4s;animation-duration:13s}
+.waves>use:nth-child(4){animation-delay:-5s;animation-duration:20s}
+@keyframes drift{0%{transform:translate3d(-90px,0,0)}100%{transform:translate3d(85px,0,0)}}
+header h1{animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.ripple{position:absolute;border:2px solid rgba(255,255,255,.35);border-radius:50%;width:20px;height:20px;animation:rip 6s ease-out infinite;z-index:0}
+@keyframes rip{0%{transform:scale(.3);opacity:.9}100%{transform:scale(14);opacity:0}}
+.card,.fact{transition:transform .25s,box-shadow .25s}
+.card:hover,.fact:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(29,111,165,.15)}
+.fill{background:linear-gradient(90deg,var(--accent),#7fd0f0,var(--accent));background-size:200% 100%;animation:flow 3s linear infinite}
+@keyframes flow{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <nav>
-<a href="#overview">Overview</a><a href="#itinerary">Itinerary</a><a href="#season">Best Time</a><a href="#checklist">Checklist</a><a href="#medicines">Medicines</a><a href="#tips">Tips</a>
+<a href="#overview">Overview</a><a href="#itinerary">Itinerary</a><a href="#checklist">Checklist</a><a href="#medicines">Medicines</a><a href="#tips">Tips</a>
 </nav>
 
 <header>
+<span class="ripple" style="left:14%;top:30%"></span><span class="ripple" style="left:80%;top:20%;animation-delay:-2s"></span><span class="ripple" style="left:60%;top:55%;animation-delay:-4s"></span>
 <h1>⛰️ Kedarkantha Trek</h1>
 <p>A 5-day winter snow trek in Uttarakhand, from Dehradun to the 12,500 ft summit and back.</p>
 <span class="by">Trek plan by Narayan</span>
+<svg class="wave-svg" viewBox="0 24 150 28" preserveAspectRatio="none" aria-hidden="true">
+<defs><path id="w" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"/></defs>
+<g class="waves"><use href="#w" x="48" y="0" fill="rgba(244,247,250,.35)"/><use href="#w" x="48" y="3" fill="rgba(244,247,250,.55)"/><use href="#w" x="48" y="5" fill="rgba(244,247,250,.8)"/><use href="#w" x="48" y="7" class="wf"/></g>
+</svg>
 </header>
 
 <main>
@@ -152,19 +177,6 @@ footer{text-align:center;color:var(--muted);padding:24px 16px 40px;border-top:1p
 </ul>
 <div class="note"><b>Buffer day:</b> Weather, landslides and traffic can delay the return. Book onward travel for the day after the trek ends.</div>
 </div>
-</section>
-
-<section id="season">
-<h2>Best Time to Go</h2>
-<div class="scroll"><table>
-<tr><th>Month</th><th>What to expect</th><th>Temperature</th></tr>
-<tr><td>Sep – Nov</td><td>Clear trails and views, no snow</td><td>Day 10–18°C, night 5–8°C</td></tr>
-<tr><td>December</td><td>Fresh snow, frozen lake, prime season</td><td>Day 5–10°C, night -5 to -8°C</td></tr>
-<tr><td>Jan – Feb</td><td>Heaviest snow, coldest nights</td><td>Day 3–7°C, night -8 to -10°C</td></tr>
-<tr><td>March</td><td>Good snow, steadier weather</td><td>Day 5–12°C, night -3 to -5°C</td></tr>
-<tr><td>April</td><td>Snow only near the summit, limited treks</td><td>Day 8–15°C, night 0–5°C</td></tr>
-</table></div>
-<p>Avoid July and August because of heavy monsoon rain.</p>
 </section>
 
 <section id="checklist">
